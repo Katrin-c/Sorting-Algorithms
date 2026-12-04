@@ -1,10 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 void merge(int Mass[], int Aux[], int a, int c, int b);
 void mergeSort(int Mass[], int Aux[], int left, int right);
 int main()
 {
-    int n, i;
+    int n, i, choice;
+    clock_t start, end;
+    double time_taken;
     printf("Enter the number of elements: ");
     if (scanf_s("%d", &n) != 1 || n <= 0)
     {
@@ -20,23 +23,40 @@ int main()
         free(Aux);
         return 1;
     }
-    printf("Enter the array elements:\n");
+    printf("Choose array type:\n");
+    printf("1 - Ascending\n");
+    printf("2 - Descending\n");
+    printf("3 - Random\n");
+    if (scanf_s("%d", &choice) != 1 ||
+        (choice != 1 && choice != 2 && choice != 3))
+    {
+        printf("Incorrect choice!");
+        free(Mass);
+        free(Aux);
+        return 1;
+    }
+    srand(time(NULL));
     for (i = 0; i < n; i++)
     {
-        if (scanf_s("%d", &Mass[i]) != 1)
+        if (choice == 1)
         {
-            printf("Input error!");
-            free(Mass);
-            free(Aux);
-            return 1;
+            Mass[i] = i;
+        }
+        else if (choice == 2)
+        {
+            Mass[i] = n - i;
+        }
+        else
+        {
+            Mass[i] = rand() % 100000;
         }
     }
+    start = clock();
     mergeSort(Mass, Aux, 0, n - 1);
-    printf("Sorted array:\n");
-    for (i = 0; i < n; i++)
-    {
-        printf("%d ", Mass[i]);
-    }
+    end = clock();
+    time_taken = (double)(end - start) / CLOCKS_PER_SEC;
+    printf("Array is sorted.\n");
+    printf("\nSorting time: %.15f seconds\n", time_taken);
     free(Mass);
     free(Aux);
     return 0;

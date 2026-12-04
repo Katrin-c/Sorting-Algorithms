@@ -1,8 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 int main()
 {
-    int n, i, j, temp;
+    int n, i, j, temp, choice;
+    clock_t start, end;
+    double time_taken;
     printf("Enter the number of elements: ");
     if (scanf_s("%d", &n) != 1 || n <= 0)
     {
@@ -15,16 +18,34 @@ int main()
         printf("Memory error!");
         return 1;
     }
-    printf("Enter the array elements:\n");
+    printf("Choose array type:\n");
+    printf("1 - Ascending\n");
+    printf("2 - Descending\n");
+    printf("3 - Random\n");
+    if (scanf_s("%d", &choice) != 1 ||
+        (choice != 1 && choice != 2 && choice != 3))
+    {
+        printf("Incorrect choice!");
+        free(Mass);
+        return 1;
+    }
+    srand(time(NULL));
     for (i = 0; i < n; i++)
     {
-        if (scanf_s("%d", &Mass[i]) != 1)
+        if (choice == 1)
         {
-            printf("Input error!");
-            free(Mass);
-            return 1;
+            Mass[i] = i;
+        }
+        else if (choice == 2)
+        {
+            Mass[i] = n - i;
+        }
+        else
+        {
+            Mass[i] = rand() % 100000;
         }
     }
+    start = clock();
     for (i = 1; i < n; i++)
     {
         temp = Mass[i];
@@ -36,11 +57,10 @@ int main()
         }
         Mass[j + 1] = temp;
     }
-    printf("Sorted array:\n");
-    for (i = 0; i < n; i++)
-    {
-        printf("%d ", Mass[i]);
-    }
+    end = clock();
+    time_taken = (double)(end - start) / CLOCKS_PER_SEC;
+    printf("Array is sorted.\n");
+    printf("\nSorting time: %.15f seconds\n", time_taken);
     free(Mass);
     return 0;
 }
