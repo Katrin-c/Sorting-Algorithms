@@ -65,3 +65,54 @@ int main()
     free(Mass);
     return 0;
 }
+// 1. Enter the number of elements: 0
+// Incorrect number of elements!
+// 2. Enter the number of elements: -1
+// Incorrect number of elements!
+// 3. Enter the number of elements: а
+// Incorrect number of elements!
+// 4. Enter the number of elements: 5
+// Choose array type:
+// 1 - Ascending
+// 2 - Descending
+// 3 - Random
+// 4
+// Incorrect choice!
+// 5. Enter the number of elements: 5
+// Choose array type:
+// 1 - Ascending
+// 2 - Descending
+// 3 - Random
+// g
+// Incorrect choice!
+// 6. Enter the number of elements: 1000
+// Choose array type:
+// 1 - Ascending
+// 2 - Descending
+// 3 - Random
+// 1
+// Array is sorted.
+
+// Sorting time: 0.001000000000000 seconds
+// 7. Enter the number of elements: 1000
+// Choose array type:
+// 1 - Ascending
+// 2 - Descending
+// 3 - Random
+// 2
+// Array is sorted.
+
+// Sorting time: 0.002000000000000 seconds
+// 8. Enter the number of elements: 1000
+// Choose array type:
+// 1 - Ascending
+// 2 - Descending
+// 3 - Random
+// 3
+// Array is sorted.
+
+// Sorting time: 0.002000000000000 seconds
+// 9. Enter the number of elements: 508795745817590529785
+// Incorrect number of elements!
+// 10. Enter the number of elements: -53659655485454378
+// Incorrect number of elements!
