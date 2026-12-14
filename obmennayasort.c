@@ -6,13 +6,15 @@ int main()
     int n, i, j, temp, choice;
     clock_t start, end;
     double time_taken;
+    const char* algorithmName = "Exchange sort";
+    const char* arrayType;
     printf("Enter the number of elements: ");
     if (scanf_s("%d", &n) != 1 || n <= 0)
     {
         printf("Incorrect number of elements!");
         return 1;
     }
-    int *Mass = (int*)malloc(n * sizeof(int));
+    int* Mass = (int*)malloc(n * sizeof(int));
     if (Mass == NULL)
     {
         printf("Memory error!");
@@ -29,21 +31,21 @@ int main()
         free(Mass);
         return 1;
     }
+    if (choice == 1)
+        arrayType = "Ascending";
+    else if (choice == 2)
+        arrayType = "Descending";
+    else
+        arrayType = "Random";
     srand(time(NULL));
     for (i = 0; i < n; i++)
     {
         if (choice == 1)
-        {
             Mass[i] = i;
-        }
         else if (choice == 2)
-        {
             Mass[i] = n - i;
-        }
         else
-        {
             Mass[i] = rand() % 100000;
-        }
     }
     start = clock();
     for (i = 0; i < n - 1; i++)
@@ -60,8 +62,9 @@ int main()
     }
     end = clock();
     time_taken = (double)(end - start) / CLOCKS_PER_SEC;
-    printf("Array is sorted.\n");
-    printf("\nSorting time: %.15f seconds\n", time_taken);
+    printf("| Algorithm            | Array type     | Size     | Time (seconds) |\n");
+    printf("| %-20s | %-14s | %-8d | %-14.6f |\n",
+        algorithmName, arrayType, n, time_taken);
     free(Mass);
     return 0;
 }
