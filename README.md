@@ -186,31 +186,88 @@
 
 ### 6.1. Проверка различных типов массивов
 
-| № | Входные данные | Ожидаемый результат |
-| 1 | Размер 5000, тип Ascending | Все пять алгоритмов выполняются, выводится информационная таблица. |
-| 2 | Размер 5000, тип Descending | Все пять алгоритмов выполняются, выводится информационная таблица. |
-| 3 | Размер 5000, тип Random | Формируется случайный массив, выполняются все пять алгоритмов. |
-| 4 | Размер 10000, тип Ascending | Все алгоритмы обрабатывают массив из 10000 элементов. |
-| 5 | Размер 10000, тип Descending | Все алгоритмы обрабатывают массив из 10000 элементов. |
-| 6 | Размер 10000, тип Random | Все алгоритмы обрабатывают случайный массив из 10000 элементов. |
+1. Enter the number of elements: 5000
+Choose array type:
+1 - Ascending
+2 - Descending
+3 - Random
+1
 
-### 6.2. Проверка граничных случаев
+| Algorithm            | Array type     | Size     | Time (seconds) |
+| Simple sort          | Ascending      | 5000     | 0.000000       |
+| Insertion sort       | Ascending      | 5000     | 0.000000       |
+| Merge sort           | Ascending      | 5000     | 0.000000       |
+| Exchange sort        | Ascending      | 5000     | 0.016000       |
+| Selection sort       | Ascending      | 5000     | 0.021000       |
 
-| № | Входные данные | Ожидаемый результат |
-| 1 | Размер массива 1 | Программа выполняется, все алгоритмы обрабатывают один элемент. |
-| 2 | Размер массива 2 | Программа выполняется, массив сортируется двумя элементами. |
+2. Enter the number of elements: 5000
+Choose array type:
+1 - Ascending
+2 - Descending
+3 - Random
+2
+
+| Algorithm            | Array type     | Size     | Time (seconds) |
+| Merge sort           | Descending     | 5000     | 0.001000       |
+| Selection sort       | Descending     | 5000     | 0.017000       |
+| Insertion sort       | Descending     | 5000     | 0.021000       |
+| Exchange sort        | Descending     | 5000     | 0.042000       |
+| Simple sort          | Descending     | 5000     | 29.156000      |
+3. Enter the number of elements: 5000
+Choose array type:
+1 - Ascending
+2 - Descending
+3 - Random
+3
+
+| Algorithm            | Array type     | Size     | Time (seconds) |
+| Merge sort           | Random         | 5000     | 0.000000       |
+| Insertion sort       | Random         | 5000     | 0.012000       |
+| Selection sort       | Random         | 5000     | 0.018000       |
+| Exchange sort        | Random         | 5000     | 0.030000       |
+| Simple sort          | Random         | 5000     | 19.579000      |
+
+Enter the number of elements: 1
+Choose array type:
+1 - Ascending
+2 - Descending
+3 - Random
+1
+
+| Algorithm            | Array type     | Size     | Time (seconds) |
+| Simple sort          | Ascending      | 1        | 0.000000       |
+| Exchange sort        | Ascending      | 1        | 0.000000       |
+| Insertion sort       | Ascending      | 1        | 0.000000       |
+| Selection sort       | Ascending      | 1        | 0.000000       |
+| Merge sort           | Ascending      | 1        | 0.000000       |
 
 
 ### 6.3. Проверка обработки ошибочных входных данных
 
-| № | Входные данные | Ожидаемый результат |
-| 1 | Размер массива равен 0 | Выводится сообщение `Incorrect number of elements!`, программа завершается. |
-| 2 | Отрицательный размер массива | Выводится сообщение `Incorrect number of elements!`, программа завершается. |
-| 3 | Вместо размера введён текст | Выводится сообщение `Incorrect number of elements!`, программа завершается. |
-| 4 | Вместо типа массива введён текст | Выводится сообщение `Incorrect choice!`, программа завершается. |
-| 5 | Введено число, не соответствующее вариантам 1, 2 или 3 | Выводится сообщение `Incorrect choice!`, программа завершается. |
-| 6 | Размер массива превышает допустимое значение `INT_MAX / sizeof(int)` | Выводится сообщение `Incorrect number of elements!`, программа завершается. |
-| 7 | Не удалось выделить память для массивов | Выводится сообщение `Memory error!`, выделенная память освобождается, программа завершается. |
+1. Enter the number of elements: 0
+Incorrect number of elements!
+2. Enter the number of elements: -1
+Incorrect number of elements!
+3. Enter the number of elements: щ  
+Incorrect number of elements!
+4. Enter the number of elements: 1000
+Choose array type:
+1 - Ascending
+2 - Descending
+3 - Random
+л 
+Incorrect choice!
+5. Enter the number of elements: 1000
+Choose array type:
+1 - Ascending
+2 - Descending
+3 - Random
+5
+Incorrect choice!
+6. Enter the number of elements: 43296259060928365298619862896982689326913
+Incorrect number of elements!
+7. Не удалось выделить память для массивов
+Выводится сообщение `Memory error!`, выделенная память освобождается, программа завершается.
 
 ### 6.4. Проверка правильности сортировки
 
