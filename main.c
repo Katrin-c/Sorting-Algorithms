@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <time.h>
 #include <limits.h>
 #include "DataSort.h"
@@ -54,12 +53,27 @@ void fillArray(int Mass[], int n, int choice)
 void saveResult(DataSort* result, const char* name,
     const char* type, int n, double time_taken)
 {
-    strcpy_s(result->algorithmName, sizeof(result->algorithmName), name);
-    strcpy_s(result->arrayType, sizeof(result->arrayType), type);
+    int i;
+
+    i = 0;
+    while (name[i] != '\0' && i < 39)
+    {
+        result->algorithmName[i] = name[i];
+        i++;
+    }
+    result->algorithmName[i] = '\0';
+
+    i = 0;
+    while (type[i] != '\0' && i < 19)
+    {
+        result->arrayType[i] = type[i];
+        i++;
+    }
+    result->arrayType[i] = '\0';
+
     result->size = n;
     result->time = time_taken;
 }
-
 int main()
 {
     int n, choice;
@@ -73,10 +87,9 @@ int main()
     DataSort results[5];
 
     printf("Enter the number of elements: ");
-    if (scanf_s("%d", &n) != 1 || n <= 0 ||
-        n > INT_MAX / (int)sizeof(int))
+    if (scanf_s("%d", &n) != 1 || n <= 0 || n > INT_MAX / (int)sizeof(int))
     {
-        printf("Incorrect number of elements!\\n");
+        printf("Incorrect number of elements!\n");
         return 1;
     }
 
@@ -85,8 +98,7 @@ int main()
     printf("2 - Descending\n");
     printf("3 - Random\n");
 
-    if (scanf_s("%d", &choice) != 1 ||
-        (choice != 1 && choice != 2 && choice != 3))
+    if (scanf_s("%d", &choice) != 1 || (choice != 1 && choice != 2 && choice != 3))
     {
         printf("Incorrect choice!\n");
         return 1;
