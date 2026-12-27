@@ -7,6 +7,7 @@ typedef struct DataSort
     int size;
     double time;
 } DataSort;
+int* CreateDArray(int sizeArray, int rangeA, int rangeB, int typeArray);
 void SimpleSort(int Mass[], int n);
 void ExchangeSort(int Mass[], int n);
 void InsertionSort(int Mass[], int n);
